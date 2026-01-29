@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact | BMI Project</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    nav {
+      background: #007bff;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover { text-decoration: underline; }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 50px 20px;
+    }
+
+    .contact-card {
+      background: #fff;
+      max-width: 600px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .contact-card h2 {
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #1f2937;
+    }
+
+    .contact-card label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 5px;
+      color: #4b5563;
+    }
+
+    .contact-card input,
+    .contact-card textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      resize: none;
+    }
+
+    .contact-card button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #007bff;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .contact-card button:hover { background: #0056b3; }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .success {
+      color: green;
+      font-size: 14px;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 14px;
+      color: #6b7280;
+      background: #f9fafb;
+      border-top: 1px solid #e5e7eb;
+      margin-top: 40px;
+    }
+
+    @media(max-width:600px){ .contact-card { padding:20px; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="bmi.html">Bmi Calculator</a>
+  <a href="about.html">About Me</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="main-content">
+  <div class="contact-card">
+    <h2>Contact Me</h2>
+    
+    <label for="name">Name</label>
+    <input type="text" id="name" placeholder="Your Name">
+    <div class="error" id="nameError"></div>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="Your Email">
+    <div class="error" id="emailError"></div>
+
+    <label for="message">Message</label>
+    <textarea id="message" rows="5" placeholder="Write your message here"></textarea>
+    <div class="error" id="messageError"></div>
+
+    <button id="submitBtn">Send Message</button>
+    <div class="success" id="successMsg"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  © 2026 | Built by Kunbil | BMI Calculator Project
+</footer>
+
+<script>
+  const nameInput = document.getElementById('name');
+  const emailInput = document.getElementById('email');
+  const messageInput = document.getElementById('message');
+  const submitBtn = document.getElementById('submitBtn');
+
+  const nameError = document.getElementById('nameError');
+  const emailError = document.getElementById('emailError');
+  const messageError = document.getElementById('messageError');
+  const successMsg = document.getElementById('successMsg');
+
+  submitBtn.addEventListener('click', function() {
+    let valid = true;
+
+    // Clear previous messages
+    nameError.textContent = '';
+    emailError.textContent = '';
+    messageError.textContent = '';
+    successMsg.textContent = '';
+
+    // Name validation
+    if(nameInput.value.trim() === '') {
+      nameError.textContent = 'Name is required';
+      valid = false;
+    }
+
+    // Email validation
+    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if(emailInput.value.trim() === '') {
+      emailError.textContent = 'Email is required';
+      valid = false;
+    } else if(!emailInput.value.match(emailPattern)) {
+      emailError.textContent = 'Enter a valid email';
+      valid = false;
+    }
+
+    // Message validation
+    if(messageInput.value.trim() === '') {
+      messageError.textContent = 'Message cannot be empty';
+      valid = false;
+    } else if(messageInput.value.trim().length < 10) {
+      messageError.textContent = 'Message must be at least 10 characters';
+      valid = false;
+    }
+
+    if(valid){
+      successMsg.textContent = 'Your message has been sent successfully!';
+      nameInput.value = '';
+      emailInput.value = '';
+      messageInput.value = '';
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Me</title>
+  <style>
+    /* About page css */
+    /* Base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      background: #f4f6f8;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    nav.navbar {
+      background: #007bff;
+      padding: 15px;
+      text-align: center;
+    }
+    nav.navbar a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav.navbar a:hover {
+      color: #ffe600;
+    }
+
+    /* Main content */
+    .card-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 50px 20px;
+    }
+
+    /* About card */
+    .about-card {
+      background: #fff;
+      max-width: 800px;
+      width: 100%;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .about-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 35px rgba(0,0,0,0.18);
+    }
+
+    /* Profile image */
+    .profile-pic {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #007bff;
+      margin-bottom: 25px;
+    }
+
+    /* About text */
+    .about-card h2 {
+      font-size: 26px;
+      color:blue;
+      margin-bottom: 15px;
+    }
+    .about-card p {
+      font-size: 16px;
+      color:#4b5563;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    .about-card ul {
+      list-style: none;
+      margin-top: 10px;
+      padding-left: 0;
+    }
+    .about-card ul li {
+      font-size: 15px;
+      color: #4b5563;
+      margin-bottom: 6px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 14px;
+      color: #6b7280;
+      background: #f9fafb;
+      border-top: 1px solid #e5e7eb;
+      margin-top: 40px;
+    }
+    .tec{
+        color: blue;
+    }
+  
+
+    /* Responsive */
+    @media(max-width: 600px){
+      .about-card { padding: 30px; }
+      .profile-pic { width: 140px; height: 140px; }
+      .about-card h2 { font-size: 22px; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <a href="index.html">Home</a>
+  <a href="bmi.html">Bmi Calculator</a>
+  <a href="about.html">About Me</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<!-- About Me Card -->
+<section class="card-container">
+  <div class="about-card">
+    <img src="kunbil yare.jpg" alt="Profile Photo" class="profile-pic">
+    <h2 class="kun">Hello, I'm Kunbil </h2>
+    <p>I built this modern BMI Calculator project using HTML, CSS, and JavaScript. The project is fully responsive, clean, and user-friendly.</p>
+    <p ><strong class="tec">Technologies used:</strong></p>
+    <ul>
+      <li>HTML – 100%</li>
+      <li>CSS – 100%</li>
+      <li>JavaScript – 100%</li>
+    </ul>
+    <p>This project shows my skills in web development and creating modern UI designs.</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  © 2026 | Built by Kunbil | BMI Calculator Project
+</footer>
+
+</body>
+</html>
